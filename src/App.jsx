@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import './App.css'
 import fpsLobbyImage from './assets/fps_lobby_image.png'
 import fpsGameplayImage from './assets/fps_gameplay_image.png'
@@ -9,10 +10,15 @@ import cppScreenshot1 from './assets/C++ Screenshot1.png'
 import cppScreenshot2 from './assets/C++ Screenshot2.png'
 import cppGameExe from './assets/AdamAC++Final_Arcadia.exe?url'
 import bgImage from './assets/website_intro_bg.png'
+import sageMainImage from './assets/SAGE_Main.png'
+import sageGcodeViewerImage from './assets/SAGE_gcode_viewer.png'
 
 function App() {
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const menuButtonRef = useRef(null)
+
     const aboutStats = [
-        { value: '4+', label: 'Years Experience' },
+        { value: '5+', label: 'Years Technical Experience' },
         { value: '15+', label: 'Technologies' },
         { value: '5+', label: 'Projects Completed' },
     ]
@@ -21,14 +27,14 @@ function App() {
         {
             title: 'STEAM Specialist',
             company: 'Aiken Technical College',
-            dates: 'August 2021 - Present',
+            dates: 'May 2021 - Present',
             location: 'Aiken, SC',
             achievements: [
                 'Designed and implemented hands-on STEAM projects including 3D printing workflows, laser engraving systems, and interactive technology demonstrations.',
                 'Developed and maintained technical systems used by students, including 3D printers, lab machines, and software tools.',
                 'Built custom software solutions, including a Python-based interactive assistant capable of retrieving and displaying 3D models.',
                 'Assisted students and faculty with troubleshooting hardware and software issues across a wide range of technologies.',
-                'Managed and maintained over 100+ student laptops and lab systems.',
+                'Managed and maintained over 100 student laptops and lab systems.',
                 'Led STEM outreach demonstrations, showcasing interactive projects and producing custom 3D-printed items for events.',
             ],
             technologies: [
@@ -39,28 +45,6 @@ function App() {
                 '3D Printing',
                 'Laser Engraving',
                 'Windows Systems',
-            ],
-        },
-        {
-            title: 'Software Development Projects',
-            company: 'Independent / Academic Projects',
-            dates: 'June 2024 - Present',
-            location: 'Aiken, SC',
-            achievements: [
-                'Developed a full-stack mobile application using Flutter with a .NET backend API and database integration.',
-                'Built RESTful APIs using ASP.NET Core with Swagger documentation and Docker-based deployment.',
-                'Implemented a multiplayer system for a text-based game, including networking, save-state logic, and real-time interaction.',
-                'Created CI/CD pipelines using Jenkins to automate testing and deployment workflows.',
-                'Refactored legacy codebases to improve stability, maintainability, and performance.',
-            ],
-            technologies: [
-                'C#',
-                'ASP.NET Core',
-                'Flutter',
-                'Docker',
-                'PostgreSQL',
-                'Jenkins',
-                'GitHub',
             ],
         },
     ]
@@ -124,17 +108,49 @@ function App() {
 
     return (
         <div className="site-shell">
-            <nav className="site-nav">
+            <nav
+                className="site-nav"
+                aria-label="Main navigation"
+                onKeyDown={(event) => {
+                    if (event.key === 'Escape' && isMenuOpen) {
+                        setIsMenuOpen(false)
+                        menuButtonRef.current?.focus()
+                    }
+                }}
+            >
                 <div className="nav-inner">
                     <div className="nav-name">AA</div>
 
-                     <div className="nav-links">
-                        <a href="#">Home</a>
-                        <a href="#about">About</a>
-                        <a href="#experience">Experience</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#skills">Skills</a>
-                        <a href="#contact">Contact</a>
+                    <button
+                        ref={menuButtonRef}
+                        type="button"
+                        className="nav-toggle"
+                        aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="nav-links"
+                        onClick={() => setIsMenuOpen((open) => !open)}
+                    >
+                        <span aria-hidden="true" />
+                        <span aria-hidden="true" />
+                        <span aria-hidden="true" />
+                    </button>
+
+                    <div id="nav-links" className={`nav-links${isMenuOpen ? ' nav-links-open' : ''}`}>
+                        {[
+                            ['#', 'Home'],
+                            ['#about', 'About'],
+                            ['#projects', 'Projects'],
+                            ['#experience', 'Experience'],
+                            ['#skills', 'Skills'],
+                            ['#contact', 'Contact'],
+                        ].map(([href, label]) => (
+                            <a key={href} href={href} onClick={() => {
+                                setIsMenuOpen(false)
+                                if (isMenuOpen) menuButtonRef.current?.focus()
+                            }}>
+                                {label}
+                            </a>
+                        ))}
                     </div>
                 </div>
             </nav>
@@ -187,10 +203,19 @@ function App() {
                         </a>
 
                         <a
-                            href="mailto:abbaduskya@gmail.com"
+                            href="mailto:adam.adusky@gmail.com"
                             className="hero-contact-link"
                         >
                             Email
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/adama3561"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="hero-contact-link"
+                        >
+                            LinkedIn
                         </a>
                     </div>
                 </div>
@@ -206,28 +231,16 @@ function App() {
                 <section id="about" className="content-section">
                     <h2>About Me</h2>
                     <p>
-                        I am a software developer and STEAM Specialist with
-                        experience building full-stack applications, APIs, and
-                        interactive systems that extend beyond traditional
-                        software. My work focuses on creating complete,
-                        functional systems that connect software with real-world
-                        technology.
+                        I am a software engineer and STEAM Specialist with experience developing full-stack applications, backend APIs, AI-powered solutions, and interactive systems. 
+                        I enjoy building practical software that solves real-world problems and integrates with existing technologies.
                     </p>
                     <p>
-                        My experience includes developing backend APIs with
-                        ASP.NET Core, building mobile applications with Flutter,
-                        and creating real-time and multiplayer systems. I have
-                        also worked on interactive projects involving computer
-                        vision, automation, and 3D printing integration,
-                        combining software engineering with hands-on technical
-                        environments.
+                        My technical experience includes backend development with ASP.NET Core, mobile application development with Flutter, and the development of real-time multiplayer systems. 
+                        I have also developed applications involving artificial intelligence, computer vision, voice interaction, automation, and hardware integration.
                     </p>
                     <p>
-                        I graduated from Aiken Technical College with an
-                        Associate degree in Computer Science with an emphasis in
-                        Programming, and I am currently completing my
-                        Bachelor&apos;s degree in Computer Engineering, expected
-                        December 2026.
+                        I hold an Associate degree in Computer Science with an emphasis in Programming from Aiken Technical College and a Bachelor of Applied Technology in Software Engineering 
+                        from West Virginia University at Parkersburg, which I earned in December 2026.
                     </p>
 
                     <div className="about-stats-grid">
@@ -240,61 +253,69 @@ function App() {
                     </div>
                 </section>
 
-                <section id="experience" className="content-section">
-                    <h2>Experience</h2>
-
-                    <div className="experience-list">
-                        {experienceItems.map((item) => (
-                            <article key={item.title} className="experience-card">
-                                <div className="experience-header">
-                                    <div>
-                                        <h3>{item.title}</h3>
-                                        <p className="experience-company">
-                                            {item.company}
-                                        </p>
-                                    </div>
-
-                                    <div className="experience-meta">
-                                        <p>{item.dates}</p>
-                                        <p>{item.location}</p>
-                                    </div>
-                                </div>
-
-                                <div className="experience-body">
-                                    <div>
-                                        <h4>Key Achievements</h4>
-                                        <ul className="experience-achievements">
-                                            {item.achievements.map((achievement) => (
-                                                <li key={achievement}>
-                                                    {achievement}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-
-                                    <div>
-                                        <h4>Technologies Used</h4>
-                                        <div className="experience-tech-list">
-                                            {item.technologies.map((tech) => (
-                                                <span
-                                                    key={tech}
-                                                    className="skill-tag skill-tag-primary"
-                                                >
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
                 <section id="projects" className="content-section">
                     <h2>Featured Projects</h2>
 
                     <div className="project-grid">
+                        <article className="project-card">
+                            <img
+                                src={sageMainImage}
+                                alt="SAGE home screen with Talk to SAGE, Student Mode, and STEAM Guide controls"
+                                className="project-image"
+                            />
+
+                            <h3>STEAM Artificial Guidance Expert (SAGE)</h3>
+
+                            <p>
+                                SAGE is a locally hosted, AI-powered desktop application
+                                designed to preserve institutional knowledge, provide
+                                technical guidance, and assist students and staff with
+                                STEAM Room operations at Aiken Technical College.
+                            </p>
+
+                            <p>
+                                Developed as my software engineering capstone project,
+                                SAGE integrates a local large language model,
+                                document-based knowledge retrieval, voice interaction,
+                                computer vision-based touch controls, role-based
+                                authentication, and 3D printer monitoring and control
+                                through OctoPrint.
+                            </p>
+
+                            <p>
+                                The application utilizes a modular architecture,
+                                PostgreSQL database integration, and automated CI/CD
+                                workflows. SAGE was validated through more than 550
+                                passing automated tests and deployed across two
+                                computers within the STEAM Room.
+                            </p>
+
+                            <p className="project-stack">
+                                Python | PySide6 | Ollama | PostgreSQL | Docker |
+                                OpenCV | MediaPipe | OctoPrint | Pytest | GitHub Actions
+                            </p>
+
+                            <div className="project-links">
+                                <a
+                                    href="https://github.com/Adam0240/SAGE"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="project-link-button"
+                                >
+                                    View Source Code
+                                </a>
+
+                                <a
+                                    href={sageGcodeViewerImage}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="project-link-button"
+                                >
+                                    View G-code Viewer
+                                </a>
+                            </div>
+                        </article>
+
                         <article className="project-card">
                             <img
                                 src={fpsGameplayImage}
@@ -474,6 +495,57 @@ function App() {
                     </div>
                 </section>
 
+                <section id="experience" className="content-section">
+                    <h2>Experience</h2>
+
+                    <div className="experience-list">
+                        {experienceItems.map((item) => (
+                            <article key={item.title} className="experience-card">
+                                <div className="experience-header">
+                                    <div>
+                                        <h3>{item.title}</h3>
+                                        <p className="experience-company">
+                                            {item.company}
+                                        </p>
+                                    </div>
+
+                                    <div className="experience-meta">
+                                        <p>{item.dates}</p>
+                                        <p>{item.location}</p>
+                                    </div>
+                                </div>
+
+                                <div className="experience-body">
+                                    <div>
+                                        <h4>Key Achievements</h4>
+                                        <ul className="experience-achievements">
+                                            {item.achievements.map((achievement) => (
+                                                <li key={achievement}>
+                                                    {achievement}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h4>Technologies Used</h4>
+                                        <div className="experience-tech-list">
+                                            {item.technologies.map((tech) => (
+                                                <span
+                                                    key={tech}
+                                                    className="skill-tag skill-tag-primary"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
                 <section id="skills" className="content-section">
                     <h2>Skills & Technology</h2>
 
@@ -525,10 +597,10 @@ function App() {
                                 collaboration, or technical roles.
                             </p>
                             <a
-                                href="mailto:abbaduskya@gmail.com"
+                                href="mailto:adam.adusky@gmail.com"
                                 className="project-link-button"
                             >
-                                abbaduskya@gmail.com
+                                adam.adusky@gmail.com
                             </a>
                         </article>
 
